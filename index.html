@@ -113,15 +113,16 @@ function go(key){
  if(tg&&tg.openTelegramLink){tg.openTelegramLink(link(key));setTimeout(function(){try{tg.close()}catch(e){}},250);}
  else{location.href=link(key);}
 }
-function plansHtml(list,title,sub,note,cta){
- var h='<div class="grab"></div><h2>'+title+'</h2><p class="s">'+sub+'</p>';
- list.forEach(function(p){h+='<div class="plan '+p[2]+'"><div class="sp">'+p[0]+'<small>♾️ अनलिमिटेड डेटा</small></div><div class="pr">'+p[1]+'</div></div>';});
+function plansHtml(list,title,sub,note,kind){
+ kind=kind||"regular";
+ var h='<div class="grab"></div><h2>'+title+'</h2><p class="s">'+sub+'</p><p class="s">प्लान पर टैप करें — ऑर्डर शुरू होगा।</p>';
+ list.forEach(function(p){var key=String(p[0]||"").replace(/\D/g,"");h+='<div class="plan '+p[2]+'" style="cursor:pointer" data-go="plan_'+key+'_'+kind+'"><div class="sp">'+p[0]+'<small>♾️ अनलिमिटेड डेटा</small></div><div class="pr">'+p[1]+'</div></div>';});
  h+='<div class="note">'+note+'</div><button class="cta" data-go="newconn">🆕 नया कनेक्शन लगवाएँ</button><button class="cta g" data-go="pay">💳 भुगतान करें</button>';
  return h;
 }
 var SHEETS={
- plans:function(){return plansHtml(PLANS,"📶 होम फ़ाइबर प्लान","नियमित वार्षिक दाम (GST सहित)","ℹ️ प्लान और रेट समय-समय पर बदल सकते हैं। ज़्यादा जानकारी के लिए customer care "+CARE+" पर बात करें।");},
- offer:function(){return plansHtml(OFFER,"🎁 Festive Offer","Festive offer वार्षिक दाम (GST सहित)","ℹ️ ऑफर सीमित समय के लिए है। ज़्यादा जानकारी के लिए customer care "+CARE+" पर बात करें।");},
+ plans:function(){return plansHtml(PLANS,"📶 होम फ़ाइबर प्लान","नियमित वार्षिक दाम (GST सहित)","ℹ️ प्लान और रेट समय-समय पर बदल सकते हैं। ज़्यादा जानकारी के लिए customer care "+CARE+" पर बात करें।","regular");},
+ offer:function(){return plansHtml(OFFER,"🎁 Festive Offer","Festive offer वार्षिक दाम (GST सहित)","ℹ️ ऑफर सीमित समय के लिए है। ज़्यादा जानकारी के लिए customer care "+CARE+" पर बात करें।","offer");},
  contact:function(){return '<div class="grab"></div><h2>☎️ संपर्क करें</h2><p class="s">ShreeKhatuShyam Broadband Services Pvt. Ltd.</p>'+
   '<div class="kv"><span class="k">📍</span><div><b>कार्यालय</b>न्यू विद्या नगर, मेहम रोड, करियर प्लेन पब्लिक स्कूल के पास, भिवानी, हरियाणा 127021</div></div>'+
   '<div class="kv"><span class="k">🌐</span><div><b>वेबसाइट</b>www.sksbspl.com</div></div>'+
